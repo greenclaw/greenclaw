@@ -7,7 +7,7 @@ DIR must hold SpaceGrotesk.ttf and JetBrainsMono.ttf (variable fonts, SIL OFL 1.
 see assets/NOTICE). Each SVG embeds woff2 subsets of the weights it uses as base64,
 because SVGs rendered through <img> cannot load web fonts.
 """
-import argparse, base64, io, math, random
+import argparse, base64, io
 from pathlib import Path
 from xml.sax.saxutils import escape
 from fontTools.ttLib import TTFont
@@ -75,39 +75,12 @@ def write(name, content):
     print(f"{name:34s}{kb:6.1f} KB")
 
 # ---------------------------------------------------------------- banner
-def trace_points(x0, x1, base, rnd):
-    pts, x, spike = [], x0, 0
-    nxt = x0 + 90
-    while x <= x1:
-        y = base + rnd.uniform(-4, 4)
-        if x >= nxt:
-            amp = rnd.uniform(26, 52); nxt = x + rnd.uniform(110, 170)
-            for k, f in enumerate([0.35, 1.0, 0.55, 0.3, 0.12]):
-                pts.append((x + k * 6, base - amp * f + rnd.uniform(-2, 2)))
-            x += 5 * 6; continue
-        pts.append((x, y)); x += 8
-    return pts
-
 def banner(theme):
-    c = THEMES[theme]; W, H = 1000, 250
-    rnd = random.Random(11)
-    pts = trace_points(48, 890, 214, rnd)
-    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
-    length = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+    c = THEMES[theme]; W, H = 1000, 180
     name_w = tw("sg700", "Roman Varnava", 60) + 13 * 60 * -0.02
-    chips, x = [], 48
-    cr = random.Random(5)
-    while x < 900:
-        w = cr.choice([22, 34, 46, 28, 58, 38]); chips.append((x, w)); x += w + 8
-    chip_svg = "".join(f'<rect x="{x}" y="228" width="{w}" height="8" rx="2" fill="{c["teal"]}" opacity="{0.28 if i % 5 else 0.55}"/>'
-                       for i, (x, w) in enumerate(chips))
-    last = chips[-1]; cx = last[0] + last[1] + 8
-    css = (f".caret{{animation:blink 1.1s steps(1) infinite}}@keyframes blink{{50%{{opacity:0}}}}"
-           f".pulse{{stroke-dasharray:130 {length:.0f};stroke-dashoffset:-{length*0.42:.0f};animation:run 5.5s linear infinite}}"
-           f"@keyframes run{{from{{stroke-dashoffset:130}}to{{stroke-dashoffset:-{length:.0f}}}}}"
-           f"@media (prefers-reduced-motion:reduce){{.caret,.pulse{{animation:none}}}}")
-    body = f'''<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{c["grid"]}"/></pattern>
-<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{c["teal"]}" stop-opacity="0"/><stop offset=".08" stop-color="{c["teal"]}" stop-opacity=".8"/><stop offset=".92" stop-color="{c["teal"]}" stop-opacity=".8"/><stop offset="1" stop-color="{c["teal"]}" stop-opacity="0"/></linearGradient></defs>
+    css = (".caret{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"
+           "@media (prefers-reduced-motion:reduce){.caret{animation:none}}")
+    body = f'''<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{c["grid"]}"/></pattern></defs>
 <rect width="{W}" height="{H}" rx="18" fill="{c["bg"]}"/><rect width="{W}" height="{H}" rx="18" fill="url(#dots)"/>
 <rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="17.5" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
 <rect x="48" y="34" width="9" height="9" fill="{c["amber"]}"/>
@@ -115,15 +88,8 @@ def banner(theme):
 <text x="952" y="43" text-anchor="end" font-family="{JB}" font-weight="500" font-size="15" fill="{c["mute"]}">ANTALYA · UTC+3</text>
 <text x="46" y="112" font-family="{SG}" font-weight="700" font-size="60" letter-spacing="-1.2" fill="{c["text"]}">Roman Varnava</text>
 <rect class="caret" x="{46+name_w+10:.0f}" y="70" width="26" height="48" fill="{c["amber"]}"/>
-<text font-family="{SG}" font-weight="500" font-size="22" fill="{c["mute"]}"><tspan x="48" y="148">Plumbing for LLMs</tspan></text>
-<g stroke="{c["line"]}" stroke-width="1" stroke-dasharray="3 6"><line x1="48" x2="952" y1="172" y2="172"/><line x1="48" x2="952" y1="214" y2="214"/></g>
-<text x="952" y="167" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p99</text>
-<text x="952" y="209" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p50</text>
-<path d="{d}" fill="none" stroke="url(#fade)" stroke-width="2.2" stroke-linejoin="round"/>
-<path class="pulse" d="{d}" fill="none" stroke="{c["amber"]}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-{chip_svg}<rect x="{cx}" y="225" width="8" height="14" fill="{c["amber"]}"/>'''
-    return svg(W, H, "Roman Varnava", "Plumbing for LLMs. "
-               "Decorative request-latency trace with a moving pulse and a stream of tokens.", body,
+<text font-family="{SG}" font-weight="500" font-size="22" fill="{c["mute"]}"><tspan x="48" y="148">Plumbing for LLMs</tspan></text>'''
+    return svg(W, H, "Roman Varnava", "Plumbing for LLMs.", body,
                ["sg700", "sg500", "jb500"], css)
 
 # ---------------------------------------------------------------- numbers
