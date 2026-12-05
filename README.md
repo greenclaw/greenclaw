@@ -13,19 +13,14 @@ A swarm of Claude Code sessions writes a fair share of my code these days. I spe
 <a href="https://github.com/greenclaw/mcpwarden"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-mcpwarden-dark.svg"><img src="assets/card-mcpwarden-light.svg" alt="mcpwarden, public repo, Go, Apache-2.0: local guard between an agent and an untrusted MCP server that pins tool definitions and quarantines on drift." width="49%"></picture></a>
 <a href="https://github.com/greenclaw/tokencounter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-tokencounter-dark.svg"><img src="assets/card-tokencounter-light.svg" alt="tokencounter, public repo, Python, MIT: offline token counts and cost estimates per LLM model." width="49%"></picture></a></p>
 
-Also: [cachebox](https://github.com/greenclaw/cachebox) (fork), 29 commits to a Rust caching library for Python, including an O(1) random pick for random-replacement eviction and Rust unit tests under Miri in CI.
 
 ## Also on my desk
 
-- **horde** (private): delegation framework for parallel Claude Code sessions: briefs, stage owners, machine-checked reports. Go.
-- **claude-bench** (private): benchmark that A/B-tests Claude Code setups over repeated runs, with a calibrated review-gate threshold. Python.
-- **claude-managed-settings** (local): root-owned Claude Code policy, so an agent cannot weaken its own hooks or MCP pins. Python, bash.
-- **cachebee** (private): S3-FIFO cache for Python, benchmarked against four competing libraries on speed, memory per entry and hit rate. Rust, pyo3.
-- **Local inference lab** (private notes): oMLX vs llama.cpp with multi-token prediction on one fixed prompt.
-- **Scaffly** (private): Claude-powered SaaS that turns text descriptions into Expo mobile projects; billing, credits, analytics funnel; solo build.
-- **ai-capex-monitor** (private): monitor for signs of a reversal in the AI infrastructure investment cycle, with Telegram alerts. Elixir/OTP.
-- **secret** (private): macOS keychain secret manager that injects only the requested secrets into a command. Go.
-- **[romavarnava.com](https://romavarnava.com)**: personal blog; the repo is private. Astro on Cloudflare Workers.
+- **horde** (private): runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done. Go.
+- **claude-managed-settings**: Claude Code policy installed as root, so an agent can't quietly loosen its own hooks.
+- **Scaffly** (private): describe a screen in words, get an Expo app back. Built solo, billing included.
+- **cachebee** (private): a Rust cache for Python, chasing nanoseconds against four other libraries.
+- **ai-capex-monitor** (private): an Elixir service that watches the AI-infrastructure spending boom for the first cracks and pings me on Telegram.
 
 ## Let's work together
 
