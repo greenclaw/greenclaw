@@ -17,7 +17,7 @@ A swarm of Claude Code sessions writes a fair share of my code these days. I spe
 ## Also on my desk
 
 - **horde** (private): runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done. Go.
-- **claude-managed-settings**: Claude Code policy installed as root, so an agent can't quietly loosen its own hooks.
+- **claude-managed-settings** (local): Claude Code policy installed as root, so an agent can't quietly loosen its own hooks.
 - **Scaffly** (private): describe a screen in words, get an Expo app back. Built solo, billing included.
 - **cachebee** (private): a Rust cache for Python, chasing nanoseconds against four other libraries.
 - **ai-capex-monitor** (private): an Elixir service that watches the AI-infrastructure spending boom for the first cracks and pings me on Telegram.
