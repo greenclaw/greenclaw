@@ -10,7 +10,7 @@ A swarm of Claude Code sessions writes a fair share of my code these days. I spe
 
 ### Keeping coding agents in line
 
-- 🐜 **[horde](https://github.com/greenclaw/horde-public)**: runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done.
+- 🐜 **[horde](https://github.com/greenclaw/horde)**: runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done.
 - 🛡️ **[mcpwarden](https://github.com/greenclaw/mcpwarden)**: sits between an agent and an MCP server I don't fully trust. Pins every tool definition and goes quiet the moment one changes.
 - 🧠 **[engram](https://github.com/greenclaw/engram)**: git-native memory for Claude Code. Agents propose notes, a human decides what stays.
 - 🔒 **claude-managed-settings** (local): Claude Code policy installed as root, so an agent can't quietly loosen its own hooks.
