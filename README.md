@@ -1,6 +1,6 @@
 # Roman Varnava
 
-Founding engineer, 10+ years building high-throughput systems across live streaming, ad tech and compliance, the last 4 in AI/ML infrastructure. Hired and grew an engineering team from zero behind a multi-tenant platform used by customers in 4 countries, shipped as SaaS and on-premises. I own the full path from architecture and inference serving to LLM application quality under CI.
+I build the plumbing under AI products: model serving, agents, evals, and the guardrails around them. By day I ship a product; the rest of the time I tinker with tools that make working with coding agents safer, cheaper and less magical.
 
 Antalya, Turkey (remote) · [romavarnava.com](https://romavarnava.com) · [LinkedIn](https://linkedin.com/in/romanvarnava) · Telegram @romavarnava
 
