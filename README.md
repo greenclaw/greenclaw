@@ -1,17 +1,10 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Founding engineer, AI/ML infrastructure: from inference serving to LLM quality." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Plumbing for LLMs." width="100%"></picture>
 
-I build the plumbing under AI products: model serving, agents, evals, and the guardrails around them. By day I ship a product; the rest of the time I tinker with tools that make working with coding agents safer, cheaper and less magical.
+A swarm of Claude Code sessions writes a fair share of my code these days. I spend the evenings on the tools that keep it in line: a guard that freezes an MCP server when its tools change, memory an agent can suggest but never write, and a task contract where done means the checks passed.
 
 <p><a href="https://romavarnava.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="Website: romavarnava.com" width="32%"></picture></a>
 <a href="https://linkedin.com/in/romanvarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn: linkedin.com/in/romanvarnava" width="32%"></picture></a>
 <a href="https://t.me/romavarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-telegram-dark.svg"><img src="assets/btn-telegram-light.svg" alt="Telegram: @romavarnava" width="32%"></picture></a></p>
-
-## What I tinker with
-
-- **Agents that can't talk their way around the rules.** If a rule can be checked by code, it shouldn't live in a prompt. So I pin what an MCP server is allowed to expose, make an agent's own guardrails root-owned, and turn delegation between agents into contracts with machine-checked reports.
-- **Memory you can review like code.** Agent memory as plain text in git: an LLM curator may only propose a diff, a human merges it.
-- **Benchmarks that don't lie to you.** Measure first, then optimize: fresh servers per run, fixed prompts, honest limits next to every number. I've been bitten by a "faster" server that was just replaying its last answer.
-- **Inference that fits the hardware you actually have.** Open models on a single workstation GPU or a laptop, rented GPUs that switch themselves off at night, and the unglamorous ops cost nobody puts in the slide deck.
 
 ## Open source
 
@@ -22,7 +15,7 @@ I build the plumbing under AI products: model serving, agents, evals, and the gu
 
 Also: [cachebox](https://github.com/greenclaw/cachebox) (fork), 29 commits to a Rust caching library for Python, including an O(1) random pick for random-replacement eviction and Rust unit tests under Miri in CI.
 
-## Other projects
+## Also on my desk
 
 - **horde** (private): delegation framework for parallel Claude Code sessions: briefs, stage owners, machine-checked reports. Go.
 - **claude-bench** (private): benchmark that A/B-tests Claude Code setups over repeated runs, with a calibrated review-gate threshold. Python.
@@ -33,3 +26,9 @@ Also: [cachebox](https://github.com/greenclaw/cachebox) (fork), 29 commits to a 
 - **ai-capex-monitor** (private): monitor for signs of a reversal in the AI infrastructure investment cycle, with Telegram alerts. Elixir/OTP.
 - **secret** (private): macOS keychain secret manager that injects only the requested secrets into a command. Go.
 - **[romavarnava.com](https://romavarnava.com)**: personal blog; the repo is private. Astro on Cloudflare Workers.
+
+## Lessons I paid for
+
+- A local model server got faster on every benchmark run, from 85 to 178 tokens a second. It was replaying its previous answer. Every run now gets a fresh server.
+- About 94% of an agent's tokens are input, because the whole conversation goes back to the model on every tool call. Budget the prefill first.
+- Put the wrong CUDA stack on a new Blackwell card and nothing crashes. The model answers with confident garbage, so check the output before you celebrate the speed.

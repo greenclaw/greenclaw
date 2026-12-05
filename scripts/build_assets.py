@@ -111,18 +111,18 @@ def banner(theme):
 <rect width="{W}" height="{H}" rx="18" fill="{c["bg"]}"/><rect width="{W}" height="{H}" rx="18" fill="url(#dots)"/>
 <rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="17.5" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
 <rect x="48" y="52" width="10" height="10" fill="{c["amber"]}"/>
-<text x="70" y="62" font-family="{JB}" font-weight="500" font-size="17" letter-spacing="3" fill="{c["teal"]}">AI / ML INFRASTRUCTURE</text>
-<text x="952" y="62" text-anchor="end" font-family="{JB}" font-weight="500" font-size="17" fill="{c["mute"]}">ANTALYA · REMOTE</text>
+<text x="70" y="62" font-family="{JB}" font-weight="500" font-size="17" letter-spacing="3" fill="{c["teal"]}">$ whoami</text>
+<text x="952" y="62" text-anchor="end" font-family="{JB}" font-weight="500" font-size="17" fill="{c["mute"]}">ANTALYA · UTC+3</text>
 <text x="44" y="168" font-family="{SG}" font-weight="700" font-size="92" letter-spacing="-1.8" fill="{c["text"]}">Roman Varnava</text>
 <rect class="caret" x="{44+name_w+14:.0f}" y="100" width="40" height="76" fill="{c["amber"]}"/>
-<text font-family="{SG}" font-weight="500" font-size="31" fill="{c["text"]}"><tspan x="48" y="222">Founding engineer, AI/ML infrastructure.</tspan><tspan x="48" y="262" fill="{c["mute"]}">From inference serving to LLM quality.</tspan></text>
+<text font-family="{SG}" font-weight="500" font-size="31" fill="{c["text"]}"><tspan x="48" y="240">Plumbing for LLMs.</tspan></text>
 <g stroke="{c["line"]}" stroke-width="1" stroke-dasharray="3 6"><line x1="48" x2="952" y1="316" y2="316"/><line x1="48" x2="952" y1="358" y2="358"/></g>
 <text x="952" y="310" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p99</text>
 <text x="952" y="352" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p50</text>
 <path d="{d}" fill="none" stroke="url(#fade)" stroke-width="2.2" stroke-linejoin="round"/>
 <path class="pulse" d="{d}" fill="none" stroke="{c["amber"]}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 {chip_svg}<rect x="{cx}" y="396" width="10" height="16" fill="{c["amber"]}"/>'''
-    return svg(W, H, "Roman Varnava", "Founding engineer, AI/ML infrastructure: from inference serving to LLM quality. "
+    return svg(W, H, "Roman Varnava", "Plumbing for LLMs. "
                "Decorative request-latency trace with a moving pulse and a stream of tokens.", body,
                ["sg700", "sg500", "jb500"], css)
 
