@@ -115,7 +115,7 @@ def banner(theme):
 <text x="952" y="43" text-anchor="end" font-family="{JB}" font-weight="500" font-size="15" fill="{c["mute"]}">ANTALYA · UTC+3</text>
 <text x="46" y="112" font-family="{SG}" font-weight="700" font-size="60" letter-spacing="-1.2" fill="{c["text"]}">Roman Varnava</text>
 <rect class="caret" x="{46+name_w+10:.0f}" y="70" width="26" height="48" fill="{c["amber"]}"/>
-<text font-family="{SG}" font-weight="500" font-size="22" fill="{c["mute"]}"><tspan x="48" y="148">Plumbing for LLMs.</tspan></text>
+<text font-family="{SG}" font-weight="500" font-size="22" fill="{c["mute"]}"><tspan x="48" y="148">Plumbing for LLMs</tspan></text>
 <g stroke="{c["line"]}" stroke-width="1" stroke-dasharray="3 6"><line x1="48" x2="952" y1="172" y2="172"/><line x1="48" x2="952" y1="214" y2="214"/></g>
 <text x="952" y="167" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p99</text>
 <text x="952" y="209" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p50</text>
