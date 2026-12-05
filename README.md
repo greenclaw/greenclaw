@@ -9,7 +9,7 @@ Antalya, Turkey (remote) · [romavarnava.com](https://romavarnava.com) · [Linke
 - [**gpuwarden**](https://github.com/greenclaw/gpuwarden): scheduler for rented RunPod GPUs that tears pods down every evening and reports success only after verifying they are gone; also renders and verifies vLLM serving on GPUs you own. Python, MIT.
 - [**engram**](https://github.com/greenclaw/engram): git-native memory for Claude Code agents: local semantic recall (ONNX embedder, no database) and an LLM curator that proposes diffs behind a human gate. Python, Apache-2.0.
 - **cachebee** (private): Rust (pyo3) S3-FIFO cache for Python, benchmarked against four competing libraries on speed, memory per entry and hit rate. Experiment.
-- **Local inference lab** (private notes): oMLX vs llama.cpp with multi-token prediction on one fixed prompt; the winner decodes at 119.5 vs 78.3 tok/s.
+- **Local inference lab** (private notes): oMLX vs llama.cpp with multi-token prediction on one fixed prompt.
 - **Scaffly** (private): Claude-powered SaaS that turns text descriptions into Expo mobile projects; billing, credits and analytics funnel; solo build.
 
 ## Agent tooling and safety
