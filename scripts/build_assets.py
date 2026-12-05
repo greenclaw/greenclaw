@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every SVG in assets/ (banner, numbers, repo cards, buttons; light + dark).
+"""Generate every SVG in assets/ (banner, repo cards, buttons; light + dark).
 
 Usage:
   uv run --with fonttools --with brotli scripts/build_assets.py --fonts DIR
@@ -203,6 +203,5 @@ if __name__ == "__main__":
     load_fonts(a.fonts); OUT.mkdir(exist_ok=True)
     for th in THEMES:
         write(f"banner-{th}.svg", banner(th))
-        write(f"numbers-{th}.svg", numbers(th))
         for r in REPOS: write(f"card-{r[0]}-{th}.svg", card(th, r))
         for k, lab in BUTTONS: write(f"btn-{k}-{th}.svg", button(th, lab))
