@@ -158,7 +158,7 @@ REPOS = [
     ("mcpwarden", "Local guard between an agent and an untrusted MCP server: pins tool definitions, quarantines on drift.", "Go", "Apache-2.0"),
     ("tokencounter", "Offline token counts and cost estimates per LLM model.", "Python", "MIT"),
 ]
-CARD_W, CARD_FS, CARD_LH = 440, 23, 31
+CARD_W, CARD_FS, CARD_LH = 440, 15, 21
 
 def wrap(text, key, size, limit):
     lines, cur = [], ""
@@ -170,32 +170,32 @@ def wrap(text, key, size, limit):
 
 def card(theme, repo):
     name, text, lang, lic = repo
-    lines = wrap(text, "sg500", CARD_FS, CARD_W - 56)
-    n = max(len(wrap(r[1], "sg500", CARD_FS, CARD_W - 56)) for r in REPOS)  # same height for every card
-    c = THEMES[theme]; W = CARD_W; H = 106 + n * CARD_LH + 66
-    fy = H - 44
-    ts = "".join(f'<tspan x="28" y="{100+i*CARD_LH}">{escape(l)}</tspan>' for i, l in enumerate(lines))
-    body = f'''<rect width="{W}" height="{H}" rx="14" fill="{c["panel"]}"/>
-<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="13.5" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
-<rect x="0" y="22" width="5" height="34" fill="{c["amber"]}"/>
-<text x="28" y="52" font-family="{SG}" font-weight="700" font-size="34" letter-spacing="-.5" fill="{c["text"]}">{name}</text>
-<text x="{W-26}" y="50" text-anchor="end" font-family="{JB}" font-weight="500" font-size="26" fill="{c["amber"]}">↗</text>
+    lines = wrap(text, "sg500", CARD_FS, CARD_W - 44)
+    n = max(len(wrap(r[1], "sg500", CARD_FS, CARD_W - 44)) for r in REPOS)  # same height for every card
+    c = THEMES[theme]; W = CARD_W; H = 62 + n * CARD_LH + 48
+    fy = H - 38
+    ts = "".join(f'<tspan x="22" y="{68+i*CARD_LH}">{escape(l)}</tspan>' for i, l in enumerate(lines))
+    body = f'''<rect width="{W}" height="{H}" rx="10" fill="{c["panel"]}"/>
+<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="9.5" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
+<rect x="0" y="20" width="4" height="24" fill="{c["amber"]}"/>
+<text x="22" y="39" font-family="{SG}" font-weight="700" font-size="20" letter-spacing="-.2" fill="{c["text"]}">{name}</text>
+<text x="{W-20}" y="38" text-anchor="end" font-family="{JB}" font-weight="500" font-size="17" fill="{c["amber"]}">↗</text>
 <text font-family="{SG}" font-weight="500" font-size="{CARD_FS}" fill="{c["mute"]}">{ts}</text>
-<line x1="28" x2="{W-28}" y1="{fy}" y2="{fy}" stroke="{c["line"]}" stroke-width="1.5"/>
-<circle cx="35" cy="{fy+23}" r="6" fill="{c["teal"]}"/>
-<text x="50" y="{fy+29}" font-family="{JB}" font-weight="500" font-size="18" fill="{c["text"]}">{lang}</text>
-<text x="{W-28}" y="{fy+29}" text-anchor="end" font-family="{JB}" font-weight="500" font-size="18" fill="{c["mute"]}">{lic}</text>'''
+<line x1="22" x2="{W-22}" y1="{fy}" y2="{fy}" stroke="{c["line"]}" stroke-width="1.5"/>
+<circle cx="27" cy="{fy+19}" r="4.5" fill="{c["teal"]}"/>
+<text x="38" y="{fy+24}" font-family="{JB}" font-weight="500" font-size="13" fill="{c["text"]}">{lang}</text>
+<text x="{W-22}" y="{fy+24}" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">{lic}</text>'''
     return svg(W, H, f"{name}: public repository", text + f" {lang}, {lic}.", body, ["sg700", "sg500", "jb500"])
 
 # ---------------------------------------------------------------- buttons
 BUTTONS = [("site", "romavarnava.com"), ("linkedin", "LinkedIn"), ("telegram", "Telegram")]
 
 def button(theme, label):
-    c = THEMES[theme]; W, H = 320, 64
-    assert tw("sg700", label, 26) < W - 90, label
-    body = f'''<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="32" fill="{c["panel"]}" stroke="{c["amber"]}" stroke-width="1.5"/>
-<text x="{W/2-14}" y="42" text-anchor="middle" font-family="{SG}" font-weight="700" font-size="26" fill="{c["text"]}">{escape(label)}</text>
-<text x="{W-42}" y="42" font-family="{JB}" font-weight="500" font-size="26" fill="{c["amber"]}">↗</text>'''
+    c = THEMES[theme]; W, H = 320, 46
+    assert tw("sg700", label, 18) < W - 90, label
+    body = f'''<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="23" fill="{c["panel"]}" stroke="{c["amber"]}" stroke-width="1.5"/>
+<text x="{W/2-10}" y="29.5" text-anchor="middle" font-family="{SG}" font-weight="700" font-size="18" fill="{c["text"]}">{escape(label)}</text>
+<text x="{W-38}" y="29.5" font-family="{JB}" font-weight="500" font-size="18" fill="{c["amber"]}">↗</text>'''
     return svg(W, H, label, f"Link: {label}", body, ["sg700", "jb500"])
 
 if __name__ == "__main__":
