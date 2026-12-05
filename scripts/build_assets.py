@@ -89,17 +89,17 @@ def trace_points(x0, x1, base, rnd):
     return pts
 
 def banner(theme):
-    c = THEMES[theme]; W, H = 1000, 430
+    c = THEMES[theme]; W, H = 1000, 250
     rnd = random.Random(11)
-    pts = trace_points(48, 890, 358, rnd)
+    pts = trace_points(48, 890, 214, rnd)
     d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
     length = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
-    name_w = tw("sg700", "Roman Varnava", 92) + 13 * 92 * -0.02
+    name_w = tw("sg700", "Roman Varnava", 60) + 13 * 60 * -0.02
     chips, x = [], 48
     cr = random.Random(5)
     while x < 900:
         w = cr.choice([22, 34, 46, 28, 58, 38]); chips.append((x, w)); x += w + 8
-    chip_svg = "".join(f'<rect x="{x}" y="398" width="{w}" height="12" rx="3" fill="{c["teal"]}" opacity="{0.28 if i % 5 else 0.55}"/>'
+    chip_svg = "".join(f'<rect x="{x}" y="228" width="{w}" height="8" rx="2" fill="{c["teal"]}" opacity="{0.28 if i % 5 else 0.55}"/>'
                        for i, (x, w) in enumerate(chips))
     last = chips[-1]; cx = last[0] + last[1] + 8
     css = (f".caret{{animation:blink 1.1s steps(1) infinite}}@keyframes blink{{50%{{opacity:0}}}}"
@@ -110,18 +110,18 @@ def banner(theme):
 <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{c["teal"]}" stop-opacity="0"/><stop offset=".08" stop-color="{c["teal"]}" stop-opacity=".8"/><stop offset=".92" stop-color="{c["teal"]}" stop-opacity=".8"/><stop offset="1" stop-color="{c["teal"]}" stop-opacity="0"/></linearGradient></defs>
 <rect width="{W}" height="{H}" rx="18" fill="{c["bg"]}"/><rect width="{W}" height="{H}" rx="18" fill="url(#dots)"/>
 <rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="17.5" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
-<rect x="48" y="52" width="10" height="10" fill="{c["amber"]}"/>
-<text x="70" y="62" font-family="{JB}" font-weight="500" font-size="17" letter-spacing="3" fill="{c["teal"]}">$ whoami</text>
-<text x="952" y="62" text-anchor="end" font-family="{JB}" font-weight="500" font-size="17" fill="{c["mute"]}">ANTALYA · UTC+3</text>
-<text x="44" y="168" font-family="{SG}" font-weight="700" font-size="92" letter-spacing="-1.8" fill="{c["text"]}">Roman Varnava</text>
-<rect class="caret" x="{44+name_w+14:.0f}" y="100" width="40" height="76" fill="{c["amber"]}"/>
-<text font-family="{SG}" font-weight="500" font-size="31" fill="{c["text"]}"><tspan x="48" y="240">Plumbing for LLMs.</tspan></text>
-<g stroke="{c["line"]}" stroke-width="1" stroke-dasharray="3 6"><line x1="48" x2="952" y1="316" y2="316"/><line x1="48" x2="952" y1="358" y2="358"/></g>
-<text x="952" y="310" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p99</text>
-<text x="952" y="352" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p50</text>
+<rect x="48" y="34" width="9" height="9" fill="{c["amber"]}"/>
+<text x="68" y="43" font-family="{JB}" font-weight="500" font-size="15" letter-spacing="2" fill="{c["teal"]}">$ whoami</text>
+<text x="952" y="43" text-anchor="end" font-family="{JB}" font-weight="500" font-size="15" fill="{c["mute"]}">ANTALYA · UTC+3</text>
+<text x="46" y="112" font-family="{SG}" font-weight="700" font-size="60" letter-spacing="-1.2" fill="{c["text"]}">Roman Varnava</text>
+<rect class="caret" x="{46+name_w+10:.0f}" y="70" width="26" height="48" fill="{c["amber"]}"/>
+<text font-family="{SG}" font-weight="500" font-size="22" fill="{c["mute"]}"><tspan x="48" y="148">Plumbing for LLMs.</tspan></text>
+<g stroke="{c["line"]}" stroke-width="1" stroke-dasharray="3 6"><line x1="48" x2="952" y1="172" y2="172"/><line x1="48" x2="952" y1="214" y2="214"/></g>
+<text x="952" y="167" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p99</text>
+<text x="952" y="209" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">p50</text>
 <path d="{d}" fill="none" stroke="url(#fade)" stroke-width="2.2" stroke-linejoin="round"/>
 <path class="pulse" d="{d}" fill="none" stroke="{c["amber"]}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-{chip_svg}<rect x="{cx}" y="396" width="10" height="16" fill="{c["amber"]}"/>'''
+{chip_svg}<rect x="{cx}" y="225" width="8" height="14" fill="{c["amber"]}"/>'''
     return svg(W, H, "Roman Varnava", "Plumbing for LLMs. "
                "Decorative request-latency trace with a moving pulse and a stream of tokens.", body,
                ["sg700", "sg500", "jb500"], css)
