@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every SVG in assets/ (banner, repo cards, buttons; light + dark).
+"""Generate every SVG in assets/ (banner, buttons; light + dark).
 
 Usage:
   uv run --with fonttools --with brotli scripts/build_assets.py --fonts DIR
@@ -151,42 +151,6 @@ def numbers(theme):
     alt = "; ".join(f"{f} ({' '.join(l)})" for _, f, l in NUMBERS)
     return svg(W, H, "Selected numbers", alt, body, ["sg700", "sg500", "jb500"])
 
-# ---------------------------------------------------------------- repo cards
-REPOS = [
-    ("gpuwarden", "Scheduler for rented RunPod GPUs: verified teardown every evening. Also verifies self-hosted vLLM.", "Python", "MIT"),
-    ("engram", "Git-native memory for Claude Code agents: local semantic recall and an LLM curator behind a human gate.", "Python", "Apache-2.0"),
-    ("mcpwarden", "Local guard between an agent and an untrusted MCP server: pins tool definitions, quarantines on drift.", "Go", "Apache-2.0"),
-    ("tokencounter", "Offline token counts and cost estimates per LLM model.", "Python", "MIT"),
-]
-CARD_W, CARD_FS, CARD_LH = 440, 15, 21
-
-def wrap(text, key, size, limit):
-    lines, cur = [], ""
-    for w in text.split():
-        t = (cur + " " + w).strip()
-        if cur and tw(key, t, size) > limit: lines.append(cur); cur = w
-        else: cur = t
-    return lines + [cur]
-
-def card(theme, repo):
-    name, text, lang, lic = repo
-    lines = wrap(text, "sg500", CARD_FS, CARD_W - 44)
-    n = max(len(wrap(r[1], "sg500", CARD_FS, CARD_W - 44)) for r in REPOS)  # same height for every card
-    c = THEMES[theme]; W = CARD_W; H = 62 + n * CARD_LH + 48
-    fy = H - 38
-    ts = "".join(f'<tspan x="22" y="{68+i*CARD_LH}">{escape(l)}</tspan>' for i, l in enumerate(lines))
-    body = f'''<rect width="{W}" height="{H}" rx="10" fill="{c["panel"]}"/>
-<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="9.5" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
-<rect x="0" y="20" width="4" height="24" fill="{c["amber"]}"/>
-<text x="22" y="39" font-family="{SG}" font-weight="700" font-size="20" letter-spacing="-.2" fill="{c["text"]}">{name}</text>
-<text x="{W-20}" y="38" text-anchor="end" font-family="{JB}" font-weight="500" font-size="17" fill="{c["amber"]}">↗</text>
-<text font-family="{SG}" font-weight="500" font-size="{CARD_FS}" fill="{c["mute"]}">{ts}</text>
-<line x1="22" x2="{W-22}" y1="{fy}" y2="{fy}" stroke="{c["line"]}" stroke-width="1.5"/>
-<circle cx="27" cy="{fy+19}" r="4.5" fill="{c["teal"]}"/>
-<text x="38" y="{fy+24}" font-family="{JB}" font-weight="500" font-size="13" fill="{c["text"]}">{lang}</text>
-<text x="{W-22}" y="{fy+24}" text-anchor="end" font-family="{JB}" font-weight="500" font-size="13" fill="{c["mute"]}">{lic}</text>'''
-    return svg(W, H, f"{name}: public repository", text + f" {lang}, {lic}.", body, ["sg700", "sg500", "jb500"])
-
 # ---------------------------------------------------------------- buttons
 BUTTONS = [("site", "romavarnava.com"), ("linkedin", "LinkedIn"), ("telegram", "Telegram")]
 
@@ -203,5 +167,4 @@ if __name__ == "__main__":
     load_fonts(a.fonts); OUT.mkdir(exist_ok=True)
     for th in THEMES:
         write(f"banner-{th}.svg", banner(th))
-        for r in REPOS: write(f"card-{r[0]}-{th}.svg", card(th, r))
         for k, lab in BUTTONS: write(f"btn-{k}-{th}.svg", button(th, lab))

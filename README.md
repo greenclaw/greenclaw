@@ -6,21 +6,25 @@ A swarm of Claude Code sessions writes a fair share of my code these days. I spe
 <a href="https://linkedin.com/in/romanvarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn: linkedin.com/in/romanvarnava" width="32%"></picture></a>
 <a href="https://t.me/romavarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-telegram-dark.svg"><img src="assets/btn-telegram-light.svg" alt="Telegram: @romavarnava" width="32%"></picture></a></p>
 
-## Open source
+## What I'm building
 
-<p><a href="https://github.com/greenclaw/gpuwarden"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gpuwarden-dark.svg"><img src="assets/card-gpuwarden-light.svg" alt="gpuwarden, public repo, Python, MIT: scheduler for rented RunPod GPUs with verified teardown every evening; also verifies self-hosted vLLM serving." width="49%"></picture></a>
-<a href="https://github.com/greenclaw/engram"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-engram-dark.svg"><img src="assets/card-engram-light.svg" alt="engram, public repo, Python, Apache-2.0: git-native memory for Claude Code agents with local semantic recall and an LLM curator behind a human gate." width="49%"></picture></a>
-<a href="https://github.com/greenclaw/mcpwarden"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-mcpwarden-dark.svg"><img src="assets/card-mcpwarden-light.svg" alt="mcpwarden, public repo, Go, Apache-2.0: local guard between an agent and an untrusted MCP server that pins tool definitions and quarantines on drift." width="49%"></picture></a>
-<a href="https://github.com/greenclaw/tokencounter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-tokencounter-dark.svg"><img src="assets/card-tokencounter-light.svg" alt="tokencounter, public repo, Python, MIT: offline token counts and cost estimates per LLM model." width="49%"></picture></a></p>
+### Keeping coding agents in line
 
+- 🐜 **[horde](https://github.com/greenclaw/horde-public)**: runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done.
+- 🛡️ **[mcpwarden](https://github.com/greenclaw/mcpwarden)**: sits between an agent and an MCP server I don't fully trust. Pins every tool definition and goes quiet the moment one changes.
+- 🧠 **[engram](https://github.com/greenclaw/engram)**: git-native memory for Claude Code. Agents propose notes, a human decides what stays.
+- 🔒 **claude-managed-settings** (local): Claude Code policy installed as root, so an agent can't quietly loosen its own hooks.
 
-## Also on my desk
+### Running models
 
-- **horde** (private): runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done. Go.
-- **claude-managed-settings** (local): Claude Code policy installed as root, so an agent can't quietly loosen its own hooks.
-- **Scaffly** (private): describe a screen in words, get an Expo app back. Built solo, billing included.
-- **cachebee** (private): a Rust cache for Python, chasing nanoseconds against four other libraries.
-- **ai-capex-monitor** (private): an Elixir service that watches the AI-infrastructure spending boom for the first cracks and pings me on Telegram.
+- 🖥️ **[gpuwarden](https://github.com/greenclaw/gpuwarden)**: schedules rented RunPod GPUs and makes sure they are really gone every evening. Also checks that self-hosted vLLM serves what it claims.
+- 🧮 **[tokencounter](https://github.com/greenclaw/tokencounter)**: offline token counts and cost estimates for each model.
+
+### Side projects
+
+- 📱 **Scaffly** (private): describe a screen in words, get an Expo app back. Built solo, billing included.
+- ⚡ **cachebee** (private): a Rust cache for Python, chasing nanoseconds against four other libraries.
+- 📉 **ai-capex-monitor** (private): an Elixir service that watches the AI-infrastructure spending boom for the first cracks and pings me on Telegram.
 
 ## Let's work together
 
