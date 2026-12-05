@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Founding engineer, AI/ML infrastructure: from inference serving to LLM quality." width="100%"></picture>
 
-I build the plumbing under AI products: model serving, agents, evals, and the guardrails around them. By day I'm a founding engineer; the rest of the time I tinker with tools that make working with coding agents safer, cheaper and less magical.
+I build the plumbing under AI products: model serving, agents, evals, and the guardrails around them. By day I ship a product; the rest of the time I tinker with tools that make working with coding agents safer, cheaper and less magical.
 
 <p><a href="https://romavarnava.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="Website: romavarnava.com" width="32%"></picture></a>
 <a href="https://linkedin.com/in/romanvarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn: linkedin.com/in/romanvarnava" width="32%"></picture></a>
