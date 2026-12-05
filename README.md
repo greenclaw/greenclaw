@@ -30,9 +30,3 @@ Also: [cachebox](https://github.com/greenclaw/cachebox) (fork), 29 commits to a 
 - **ai-capex-monitor** (private): monitor for signs of a reversal in the AI infrastructure investment cycle, with Telegram alerts. Elixir/OTP.
 - **secret** (private): macOS keychain secret manager that injects only the requested secrets into a command. Go.
 - **[romavarnava.com](https://romavarnava.com)**: personal blog; the repo is private. Astro on Cloudflare Workers.
-
-## Work
-
-- **2025 to now, Compliance Control**: founding engineer on a multi-tenant compliance SaaS. Led a team of 4; built the AI audit assistant on self-hosted models, with LLM quality under CI.
-- **2022 to 2024, Definitio (ad tech)**: senior software and ML engineer. Led a team of 3; designed the PyTorch ML serving platform behind an RTB auction.
-- **2020 to 2022, Tango**: senior engineer, then team lead. Built the content-moderation backend team and its ML-assisted moderation for a live-streaming app with 400M+ installs.
