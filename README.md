@@ -1,14 +1,17 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Founding engineer, AI/ML infrastructure: from inference serving to LLM quality." width="100%"></picture>
 
-Founding engineer with 10+ years building high-throughput systems across live streaming, ad tech and compliance, the last 4 in AI/ML infrastructure. I hired and grew an engineering team from zero behind a multi-tenant platform used by customers in 4 countries, shipped as SaaS and on-premises. I own the full path from architecture and inference serving to LLM application quality under CI.
+I build the plumbing under AI products: model serving, agents, evals, and the guardrails around them. By day I'm a founding engineer; the rest of the time I tinker with tools that make working with coding agents safer, cheaper and less magical.
 
 <p><a href="https://romavarnava.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="Website: romavarnava.com" width="32%"></picture></a>
 <a href="https://linkedin.com/in/romanvarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn: linkedin.com/in/romanvarnava" width="32%"></picture></a>
 <a href="https://t.me/romavarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-telegram-dark.svg"><img src="assets/btn-telegram-light.svg" alt="Telegram: @romavarnava" width="32%"></picture></a></p>
 
-## In numbers
+## What I tinker with
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg"><img src="assets/numbers-light.svg" alt="Selected numbers. One model call from about 1 s in Python to 1-2 ms on the ONNX C++ runtime. 200k+ requests per second on an RTB bidder and ML serving layer within a 50 ms bid round-trip. Automatic moderation decisions raised from 30% to 85% at a live-streaming app with 400M+ installs. Teams led: staff engineer of 4, lead of 3, then moderation team lead." width="100%"></picture>
+- **Agents that can't talk their way around the rules.** If a rule can be checked by code, it shouldn't live in a prompt. So I pin what an MCP server is allowed to expose, make an agent's own guardrails root-owned, and turn delegation between agents into contracts with machine-checked reports.
+- **Memory you can review like code.** Agent memory as plain text in git: an LLM curator may only propose a diff, a human merges it.
+- **Benchmarks that don't lie to you.** Measure first, then optimize: fresh servers per run, fixed prompts, honest limits next to every number. I've been bitten by a "faster" server that was just replaying its last answer.
+- **Inference that fits the hardware you actually have.** Open models on a single workstation GPU or a laptop, rented GPUs that switch themselves off at night, and the unglamorous ops cost nobody puts in the slide deck.
 
 ## Open source
 
