@@ -27,6 +27,6 @@ Also: [cachebox](https://github.com/greenclaw/cachebox) (fork), 29 commits to a 
 - **secret** (private): macOS keychain secret manager that injects only the requested secrets into a command. Go.
 - **[romavarnava.com](https://romavarnava.com)**: personal blog; the repo is private. Astro on Cloudflare Workers.
 
-## Let's build something
+## Let's work together
 
-Working on LLMs or agents and want a second pair of hands, or just want to argue about evals? Write me on [Telegram](https://t.me/romavarnava) or [LinkedIn](https://linkedin.com/in/romanvarnava).
+I'm open to project work and technical audits, a full-time role, or starting something new together. If you're building with LLMs or agents, write me on [Telegram](https://t.me/romavarnava) or [LinkedIn](https://linkedin.com/in/romanvarnava).
