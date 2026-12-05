@@ -27,8 +27,6 @@ Also: [cachebox](https://github.com/greenclaw/cachebox) (fork), 29 commits to a 
 - **secret** (private): macOS keychain secret manager that injects only the requested secrets into a command. Go.
 - **[romavarnava.com](https://romavarnava.com)**: personal blog; the repo is private. Astro on Cloudflare Workers.
 
-## Lessons I paid for
+## Let's build something
 
-- A local model server got faster on every benchmark run, from 85 to 178 tokens a second. It was replaying its previous answer. Every run now gets a fresh server.
-- About 94% of an agent's tokens are input, because the whole conversation goes back to the model on every tool call. Budget the prefill first.
-- Put the wrong CUDA stack on a new Blackwell card and nothing crashes. The model answers with confident garbage, so check the output before you celebrate the speed.
+Working on LLMs or agents and want a second pair of hands, or just want to argue about evals? Write me on [Telegram](https://t.me/romavarnava) or [LinkedIn](https://linkedin.com/in/romanvarnava).
