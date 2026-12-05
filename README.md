@@ -8,6 +8,8 @@ A swarm of Claude Code sessions writes a fair share of my code these days. I spe
 
 ## What I'm building
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipes-pixel-dark.svg"><img src="assets/pipes-pixel-light.svg" alt="Pixel-art pipe map: an agent's requests pass through mcpwarden to an MCP server; horde splits work into session lines that share an engram memory tank; a models branch runs through tokencounter and gpuwarden to a GPU." width="100%"></picture>
+
 ### Keeping coding agents in line
 
 - 🐜 **[horde](https://github.com/greenclaw/horde)**: runs my swarm of Claude Code sessions. Every task gets a brief and an owner, and a hook checks the report before anyone may call it done.
