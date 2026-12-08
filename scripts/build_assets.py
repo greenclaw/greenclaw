@@ -76,19 +76,17 @@ def write(name, content):
 
 # ---------------------------------------------------------------- banner
 # Artwork drawn in Open Design (scripts/banner-src/<theme>.svg, fonts not embedded);
-# this step sets the tagline, sizes the hanging tag to it and embeds the fonts.
-TAGLINE = "Green-check deliverer"
+# this step sets the tagline (the <text> after <!-- TAGLINE -->) and embeds the fonts.
+TAGLINE = "Steampower for LLMs"
 SRC = Path(__file__).resolve().parent / "banner-src"
-TAG_RECT = re.compile(r'<rect x="\d+" y="158" width="\d+"')
+TAG_TEXT = re.compile(r'(<!-- TAGLINE --><text[^>]*>)[^<]*(</text>)')
+TITLE = re.compile(r'(<title id="t">Roman Varnava — )[^<]*(</title>)')
 
 def banner(theme):
     s = (SRC / f"{theme}.svg").read_text(encoding="utf-8")
-    w = round(tw("sg500", TAGLINE, 32)) + 48          # 24 px padding each side
-    s, n = TAG_RECT.subn(f'<rect x="{402 - w // 2}" y="158" width="{w}"', s)
-    assert n == 1, f"{theme}: tag rect matched {n}x"
-    for old in ("Plumbing for LLMs",):
-        assert old in s, old
-        s = s.replace(old, escape(TAGLINE))
+    for rx in (TAG_TEXT, TITLE):
+        s, n = rx.subn(lambda m: m.group(1) + escape(TAGLINE) + m.group(2), s)
+        assert n == 1, f"{theme}: {rx.pattern} matched {n}x"
     return s.replace("<style>", "<style>" + css_fonts(["sg700", "sg500"]), 1)
 
 # ---------------------------------------------------------------- buttons
