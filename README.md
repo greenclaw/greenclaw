@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Green-check deliverer" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Steampower for LLMs" width="100%"></picture>
 
 A swarm of Claude Code sessions writes a fair share of my code these days. I spend the evenings on the tools that keep it in line: a guard that freezes an MCP server when its tools change, memory an agent can suggest but never write, and a task contract where done means the checks passed.
 
