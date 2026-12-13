@@ -6,6 +6,8 @@
 
 *Steampower for LLMs*
 
+Hi there 👋
+
 I build the load-bearing parts of AI products: self-hosted inference, evals that gate every release, guardrails that let coding agents ship production code.
 
 [romavarnava.com](https://romavarnava.com) · [LinkedIn](https://linkedin.com/in/romanvarnava) · [Telegram @romavarnava](https://t.me/romavarnava)
