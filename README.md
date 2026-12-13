@@ -1,14 +1,22 @@
+<!-- You found the boiler room. The steam is still in the pipes:
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Roman Varnava. Steampower for LLMs" width="100%"></picture>
+-->
 
 I build the load-bearing parts of AI products: self-hosted inference, evals that gate every release, guardrails that let coding agents ship production code.
 
+[romavarnava.com](https://romavarnava.com) · [LinkedIn](https://linkedin.com/in/romanvarnava) · [Telegram @romavarnava](https://t.me/romavarnava)
+
+<!--
 <p><a href="https://romavarnava.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="Website: romavarnava.com" width="32%"></picture></a>
 <a href="https://linkedin.com/in/romanvarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn: linkedin.com/in/romanvarnava" width="32%"></picture></a>
 <a href="https://t.me/romavarnava"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-telegram-dark.svg"><img src="assets/btn-telegram-light.svg" alt="Telegram: @romavarnava" width="32%"></picture></a></p>
+-->
 
 ## What I'm building
 
+<!--
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipes-dark.svg"><img src="assets/pipes-light.svg" alt="Isometric pixel-art boiler room: an agent connects through the mcpwarden guard to an MCP server; horde splits work into three session lines that share the engram memory tank; a models line runs through tokencounter and the gpuwarden valve to a GPU." width="100%"></picture>
+-->
 
 ### Agent infrastructure
 
