@@ -38,6 +38,10 @@ The controls my own agent swarm runs on: contracts, guards, memory, policy.
 - 🖥️ **[gpuwarden](https://github.com/greenclaw/gpuwarden)**: schedules rented GPUs and verifies that self-hosted vLLM serves what it claims.
 - 🧮 **[tokencounter](https://github.com/greenclaw/tokencounter)**: offline token counts and cost estimates per model.
 
+### Research
+
+- 📚 **[wiki-skill](https://github.com/greenclaw/wiki-skill)**: a harness for WikiSkill (Tang et al., [arXiv:2608.27454](https://arxiv.org/abs/2608.27454)): Claude Code agents evolve their own skills, and a change stays only if the validation score improves. On SpreadsheetBench it lifts Sonnet from 24.6% to 90.4% on 280 test tasks.
+
 ## Writing
 
 - [Five line items in an LLM budget on a single GPU](https://romavarnava.com/blog/llm-budget-single-gpu/): four you can estimate up front, and concurrency, which only a measurement on the real card gives you.
