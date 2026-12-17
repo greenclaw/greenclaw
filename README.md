@@ -30,7 +30,7 @@ The controls my own agent swarm runs on: contracts, guards, memory, policy.
 
 - 🐜 **[horde](https://github.com/greenclaw/horde)**: runs parallel Claude Code sessions under a task contract. A task is done only when its checks pass.
 - 🛡️ **[mcpwarden](https://github.com/greenclaw/mcpwarden)**: pins MCP tool definitions and quarantines a server the moment they drift.
-- 🧠 **[engram](https://github.com/greenclaw/engram)**: git-native memory for Claude Code. Agents propose notes, a human approves.
+- 🧠 **[engram](https://github.com/greenclaw/engram)**: git-native memory for Claude Code: markdown notes recalled on every prompt by a local index, no service. A write guard blocks notes that would break recall, past rejections resurface, a sweep flags stale notes. Next: upkeep without a human approval step.
 - 🔒 **claude-managed-settings** (local): root-owned policy, so an agent can't loosen its own guardrails.
 
 ### Inference ops
