@@ -51,6 +51,7 @@ The controls my own agent swarm runs on: contracts, guards, memory, policy.
 
 - **[cachebox](https://github.com/awolverp/cachebox/pulls?q=is%3Apr+author%3Agreenclaw+is%3Amerged)** (Rust caching library for Python): 12 merged PRs: indexed-heap LFU, O(1) random eviction, lock-ordering and race fixes, Rust tests under Miri in CI.
 - **[DeepEval](https://github.com/confident-ai/deepeval/pull/3742)** (LLM evaluation framework): Python 3.14 support in tracing.
+- **[keycloak-config-cli](https://github.com/adorsys/keycloak-config-cli/pull/1885)** (Keycloak configuration as code): co-authored Keycloak 26.8.2 support, including a fix for realm imports that failed with HTTP 403.
 
 ## Also
 
