@@ -21,7 +21,7 @@ I build the load-bearing parts of AI products: self-hosted inference, evals that
 ## What I'm building
 
 <!--
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipes-dark.svg"><img src="assets/pipes-light.svg" alt="Isometric pixel-art boiler room: an agent connects through the mcpwarden guard to an MCP server; horde splits work into three session lines that share the engram memory tank; a models line runs through tokencounter and the gpuwarden valve to a GPU." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipes-dark.svg"><img src="assets/pipes-light.svg" alt="Isometric pixel-art boiler room: an agent connects through the mcpwarden guard to an MCP server; horde splits work into three session lines that share the cogscribe memory tank; a models line runs through tokencounter and the gpuwarden valve to a GPU." width="100%"></picture>
 -->
 
 ### Agent infrastructure
@@ -30,7 +30,7 @@ The controls my own agent swarm runs on: contracts, guards, memory, policy.
 
 - 🐜 **[horde](https://github.com/greenclaw/horde)**: runs parallel Claude Code sessions under a task contract. A task is done only when its checks pass.
 - 🛡️ **[mcpwarden](https://github.com/greenclaw/mcpwarden)**: pins MCP tool definitions and quarantines a server the moment they drift.
-- 🧠 **[engram](https://github.com/greenclaw/engram)**: git-native memory for Claude Code: markdown notes recalled on every prompt by a local index, no service. A write guard blocks notes that would break recall, past rejections resurface, a sweep flags stale notes. Next: upkeep without a human approval step.
+- 🧠 **[cogscribe](https://github.com/greenclaw/cogscribe)**: git-native memory for Claude Code: markdown notes recalled on every prompt by a local index, no service. A write guard blocks notes that would break recall, past rejections resurface, a sweep flags stale notes. Next: upkeep without a human approval step.
 - 🔒 **claude-managed-settings** (local): root-owned policy, so an agent can't loosen its own guardrails.
 
 ### Inference ops

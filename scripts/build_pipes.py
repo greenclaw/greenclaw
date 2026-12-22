@@ -126,7 +126,7 @@ def dpath(P):
 Z = 8                                   # pipe centre height
 SJ = [1, 3.5, 6]                        # session lines (j)
 SI0, SI1 = 8, 22                        # session lines run i: SI0 -> SI1
-TANK = (14, -3.6)                       # engram tank floor centre
+TANK = (14, -3.6)                       # cogscribe tank floor centre
 HZ = 30                                 # memory header height
 
 def scene(c):
@@ -170,7 +170,7 @@ def scene(c):
                f'<g transform="translate({x} {y-17})"><g class="nd n{k}"><rect x="-.5" y="-4" width="1" height="4" fill="{c["ol"]}"/></g></g>'
                f'<rect x="{x-1}" y="{y-18}" width="2" height="2" fill="{c["amber"]}"/>')
     g["gauges"] = gg
-    # engram tank + memory header
+    # cogscribe tank + memory header
     tx, ty = scr(*TANK, 0)
     g["tank"] = (cyl(c, *TANK, 0, 15, 50, "tg", bands=(8, 42))
                  + f'<rect x="{tx-3}" y="{ty-38}" width="6" height="26" fill="{c["glass"]}" stroke="{c["ol"]}"/>'
@@ -256,7 +256,7 @@ def skew(x, y, slope, text, c, size=12, col="mute"):
     return (f'<text transform="matrix(1 {slope} 0 1 {x:g} {y:g})" font-family="{JB}" font-weight="500" font-size="{size}" '
             f'letter-spacing="1" fill="{c[col]}">{escape(text)}</text>')
 
-LABELS = ["agent", "mcpwarden", "MCP server", "horde", "session", "engram", "models", "tokencounter", "gpuwarden", "GPU",
+LABELS = ["agent", "mcpwarden", "MCP server", "horde", "session", "cogscribe", "models", "tokencounter", "gpuwarden", "GPU",
           "CLIENT", "GUARD", "TOOLS", "SPLIT / JOIN", "MEMORY", "METER", "VALVE", "COMPUTE", "token", "memory r/w"]
 
 def labels(c):
@@ -267,7 +267,7 @@ def labels(c):
     x, y = px(6, 7, 0); s += lab(x - 14, y + 26, "horde", "SPLIT / JOIN", c, "end")
     for jj in SJ:
         x, y = px(15.6, jj, Z); s += skew(x + 4, y + 20, .5, "session", c)
-    x, y = px(*TANK, 50); s += lab(x - 42, y - 6, "engram", "MEMORY", c, "end")
+    x, y = px(*TANK, 50); s += lab(x - 42, y - 6, "cogscribe", "MEMORY", c, "end")
     x, y = px(SI1, -.6, Z); s += skew(x + 4, y + 34, -.5, "models", c)
     x, y = px(20.6 + 2.8, -5.8 + 2.8, 0); s += lab(x + 22, y + 22, "tokencounter", "METER", c)
     x, y = px(SI1, -9.4, Z); s += lab(x - 28, y - 46, "gpuwarden", "VALVE", c, "end")
@@ -302,10 +302,10 @@ def build(name):
     defs, sc = scene(c)
     css = FACES["sg"] + FACES["jb"] + CSS + seg_css()
     desc = ("Isometric pixel-art boiler room. agent feeds through mcpwarden, a guard, to an MCP server. "
-            "horde splits work into three session lines that rejoin; the sessions share an engram memory tank. "
+            "horde splits work into three session lines that rejoin; the sessions share a cogscribe memory tank. "
             "A models branch runs through tokencounter, a meter, and gpuwarden, a valve, to the GPU. Amber tokens flow along the pipes.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">'
-            f'<title id="t">Boiler room: agent, horde, engram, GPU</title><desc id="d">{escape(desc)}</desc>'
+            f'<title id="t">Boiler room: agent, horde, cogscribe, GPU</title><desc id="d">{escape(desc)}</desc>'
             f'<style>{css}</style><defs>{defs}</defs><rect width="{W}" height="{H}" fill="{c["bg"]}"/>'
             f'<g transform="scale(2)" shape-rendering="crispEdges" stroke-width="1">{sc}</g>{labels(c)}</svg>\n')
 
