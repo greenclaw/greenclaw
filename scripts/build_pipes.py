@@ -267,7 +267,7 @@ def labels(c):
     x, y = px(6, 7, 0); s += lab(x - 14, y + 26, "horde", "SPLIT / JOIN", c, "end")
     for jj in SJ:
         x, y = px(15.6, jj, Z); s += skew(x + 4, y + 20, .5, "session", c)
-    x, y = px(*TANK, 50); s += lab(x - 42, y - 6, "cogscribe", "MEMORY", c, "end")
+    x, y = px(*TANK, 50); s += lab(x - 42, y + 4, "cogscribe", "MEMORY", c, "end")
     x, y = px(SI1, -.6, Z); s += skew(x + 4, y + 34, -.5, "models", c)
     x, y = px(20.6 + 2.8, -5.8 + 2.8, 0); s += lab(x + 22, y + 22, "tokencounter", "METER", c)
     x, y = px(SI1, -9.4, Z); s += lab(x - 28, y - 46, "gpuwarden", "VALVE", c, "end")
