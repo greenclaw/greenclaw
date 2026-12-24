@@ -40,7 +40,7 @@ The controls my own agent swarm runs on: contracts, guards, memory, policy.
 
 ### Research
 
-- 📚 **[wiki-skill](https://github.com/greenclaw/wiki-skill)**: a harness for WikiSkill (Tang et al., [arXiv:2608.27454](https://arxiv.org/abs/2608.27454)): Claude Code agents evolve their own skills, and a change stays only if the validation score improves. On SpreadsheetBench it lifts Sonnet from 24.6% to 90.4% on 280 test tasks.
+- 📚 **[wiki-skill](https://github.com/greenclaw/wiki-skill)**: Claude Code agents improve their own skills, and a change stays only if the measured score goes up. On SpreadsheetBench it lifts Sonnet from 24.6% to 90.4% on 280 test tasks.
 
 ## Writing
 
